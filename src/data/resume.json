@@ -107,6 +107,10 @@
               {
                 "title": "발표 자료",
                 "url": "https://github.com/robinhood0107/prompt-airlock-webslide"
+              },
+              {
+                "title": "데모 (로그인 필요)",
+                "url": "https://prompt-airlock.royaljellynas.org/"
               }
             ],
             "bullets": [
@@ -357,6 +361,10 @@
               {
                 "title": "Presentation materials",
                 "url": "https://github.com/robinhood0107/prompt-airlock-webslide"
+              },
+              {
+                "title": "Live demo (sign-in required)",
+                "url": "https://prompt-airlock.royaljellynas.org/"
               }
             ],
             "bullets": [

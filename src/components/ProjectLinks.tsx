@@ -7,7 +7,7 @@ const cta: { key: keyof Links; label: string; compactLabel?: string }[] = [
   { key: "ai", label: "AI Server 소스 ↗" },
   { key: "appStore", label: "App Store ↗" },
   { key: "playStore", label: "Google Play ↗" },
-  { key: "live", label: "서비스 열기 ↗" },
+  { key: "live", label: "데모 열기 (로그인 필요) ↗" },
   { key: "demo", label: "시연 영상 보기 →" },
   { key: "presentation", label: "발표 자료 ↗" },
   { key: "introduction", label: "프로젝트 소개 ↗" },

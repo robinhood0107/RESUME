@@ -45,13 +45,18 @@ test("각 포트폴리오 카드에 상세 경로와 대표 이미지가 있다"
   }
 });
 
-test("웹 이력서는 프로젝트를 마지막에 표시하고 발표 자료를 데모로 표시하지 않는다", () => {
+test("웹 이력서는 프로젝트를 마지막에 표시하고 데모와 발표 자료를 따로 연결한다", () => {
   const resumePage = readFileSync(new URL("../src/app/resume/page.tsx", import.meta.url), "utf8");
   const headings = [...resumePage.matchAll(/<SectionHeading index="\d+">([^<]+)<\/SectionHeading>/g)].map(match => match[1]);
   assert.deepEqual(headings, ["Profile", "Skills", "Experience", "Activities", "Projects"]);
   const airlock = studies.find(study => study.slug === "prompt-airlock");
   assert.ok(airlock.links.presentation);
-  assert.equal(airlock.links.live, undefined);
+  assert.equal(airlock.links.live, "https://prompt-airlock.royaljellynas.org/");
+  for (const language of ["ko", "en"]) {
+    const projects = resume[language].sections.find(section => section.id === "projects");
+    const entry = projects.entries.find(project => project.link === airlock.links.github);
+    assert.equal(entry.additional_links.filter(link => link.url === airlock.links.live).length, 1);
+  }
   assert.equal(studies.some(study => study.slug === "prompt-airlock-webslide"), false);
   assert.equal(airlock.links.presentation, "https://robinhood0107.github.io/prompt-airlock-webslide/");
   assert.equal(studies.filter(study => study.slug === "prompt-airlock").length, 1);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PrintButton from "@/components/PrintButton";
+import ProjectLinks from "@/components/ProjectLinks";
 import { Metrics, ProjectHeader } from "@/components/CaseStudy";
 import { caseStudies } from "@/data/caseStudies";
 import { assetPath, ogBase, SITE_URL } from "@/data/profile";
@@ -61,6 +62,11 @@ export default function PortfolioPage() {
                   )}
                   <span className="no-print mt-5 inline-block text-[14px] text-accent underline underline-offset-4 group-hover:decoration-2">자세히 보기 →</span>
                 </Link>
+                {study.links?.live && (
+                  <div className="mt-3">
+                    <ProjectLinks links={{ live: study.links.live }} />
+                  </div>
+                )}
               </article>
             );
           })}
